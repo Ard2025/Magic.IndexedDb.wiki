@@ -1,16 +1,13 @@
-Setting Up Magic IndexedDB in Blazor
-
-
-1. Install the NuGet Package
+# Install the NuGet Package
 The first step is to install the latest version of Magic IndexedDB from NuGet:
 
-🔗 Magic.IndexedDb on NuGet
+🔗 Magic.IndexedDb on NuGet (Todo MD)
 
 Before updating, it's highly recommended to review the latest release notes to check for any important changes or enhancements:
 
-🔗 Release Notes & Updates
+🔗 Release Notes & Updates (Todo MD)
 
-2. Register the Magic IndexedDB Service
+#  Register the Magic IndexedDB Service
 Once installed, you must add the following to your Program.cs file:
 
 🚀 Default Safe Message Limits
@@ -31,7 +28,7 @@ BlazorInteropMode.WASM	Used for standalone Blazor WebAssembly applications
 BlazorInteropMode.SignalR	Recommended for Blazor Hybrid applications where SignalR is used for communication
 The interop mode determines how the JavaScript and C# layers communicate. The message limit controls how much data can be sent between IndexedDB and C#. A higher limit increases speed but also memory usage, so tune it based on your needs.
 
-3. Debug vs. Production Mode
+#  Debug vs. Production Mode
 The second parameter in AddMagicBlazorDB is:
 
 builder.HostEnvironment.IsDevelopment()
@@ -50,13 +47,13 @@ Keeping it enabled only in development ensures a smooth experience.
 
 TL;DR: In development mode, Magic IndexedDB protects you from mistakes by validating your setup before you run into issues. In production mode, it prioritizes speed and efficiency.
 
-4. Defining Your IndexedDB Schema
+#  Defining Your IndexedDB Schema
 Understanding IndexedDB Repositories
 Unlike traditional databases, IndexedDB operates differently. Think of repositories like defining tables rather than databases.
 
 To create a schema, define a repository in your Blazor project or any referenced project.
 
-5. Creating the IndexedDB Context
+# Creating the IndexedDB Context
 Inside your Blazor project (or a referenced project), create a new C# file (e.g., IndexedDbContext.cs) and implement IMagicRepository:
 
 public class IndexedDbContext : IMagicRepository
@@ -74,8 +71,8 @@ This setup alone is enough to define basic IndexedDB tables.
 
 For complex migration support, additional steps will be needed later.
 
-Defining Tables in Magic IndexedDB
-1. Understanding Tables in Magic IndexedDB
+# Defining Tables in Magic IndexedDB
+## Understanding Tables in Magic IndexedDB
 Tables in Magic IndexedDB are universally reusable across any IndexedDB database you deploy. Defining a table is as simple as creating a C# class that represents your data and appending it with the appropriate Magic IndexedDB interfaces and tools.
 
 Defines its schema with properties.
@@ -86,7 +83,7 @@ Supports compound keys, indexes, and unique constraints.
 
 Automatically migrates when you modify its structure.
 
-2. Creating a Table (Basic Example)
+## Creating a Table (Basic Example)
 To define a table, you must:
 
 Create a class that represents your data.
@@ -126,7 +123,7 @@ public class Person : MagicTableTool<Person>, IMagicTable<DbSets>
     [MagicNotMapped] // Exclude from IndexedDB schema
     public string Secret { get; set; }
 }
-3. Breaking Down the Table Definition
+## Breaking Down the Table Definition
 🛠 Understanding DbSets
 The <TDbSets> type parameter in IMagicTable<TDbSets> exists to enforce clean C# code structure.
 
@@ -150,7 +147,7 @@ Explicitly specifies which database to query.
 
 Person is configured to exist in the Client database, so this is a safe and recommended approach.
 
-4. Defining Keys & Indexes
+## Defining Keys & Indexes
 🔑 Setting the Primary Key
 public IMagicCompoundKey GetKeys() =>
     CreatePrimaryKey(x => x.Id, true);
@@ -165,7 +162,7 @@ Compound keys combine multiple fields as a unique key.
 
 Auto-incrementing is not allowed on compound keys.
 
-5. Additional Table Configurations
+## Additional Table Configurations
 📌 GetTableName() – Table Naming
 public string GetTableName() => "Person";
 This lets you rename your C# class without breaking migrations.
@@ -174,7 +171,7 @@ This lets you rename your C# class without breaking migrations.
 public IndexedDbSet GetDefaultDatabase() => IndexDbContext.Client;
 Tells the system which database this table belongs to by default.
 
-6. Using Attributes for IndexedDB Optimization
+## Using Attributes for IndexedDB Optimization
 🔍 MagicName – Rename Columns in IndexedDB
 [MagicName("_id")]
 public int Id { get; set; }
@@ -197,7 +194,7 @@ Prevents duplicate values in this column.
 public string Secret { get; set; }
 Keeps the property in C# but out of IndexedDB.
 
-7. Nested Objects in IndexedDB
+## Nested Objects in IndexedDB
 Yes, Magic IndexedDB supports nested objects!
 
 public class Address
@@ -214,14 +211,14 @@ Fully supported by the custom-built serializer.
 
 Validations ensure that your schema remains stable.
 
-8. Schema Validation & Protection
+## Schema Validation & Protection
 Magic IndexedDB validates your schema to prevent broken tables:
 
 ✔ Ensures compound keys don’t have forbidden names like id.
 
 ✔ Protects you from invalid IndexedDB constraints.
 
-Razor Setup
+# Razor Setup
 🔹 Add Magic IndexedDB to _Imports.razor
 To avoid writing @using Magic.IndexedDb on every page, add it to your _Imports.razor:
 
