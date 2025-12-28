@@ -1,4 +1,3 @@
-Why .Skip().Take() is Backwards
 Background: The Expected Convention
 In virtually every programming paradigm and database system, pagination is expressed as:
 
@@ -7,7 +6,7 @@ This means: “skip the first x results, then return y results after that.”
 
 This is the intuitive and standard way developers expect pagination to behave.
 
-The Chaos of IndexedDB
+# The Chaos of IndexedDB
 IndexedDB, however, breaks this convention in a rather surprising way—especially when dealing with indexed queries.
 
 When using an indexed cursor, IndexedDB does the opposite:
@@ -25,7 +24,7 @@ IndexedDB exposes zero consistency guarantees between query modes.
 
 This is not just a quirk—it’s a core, deeply embedded design decision of the IndexedDB API. And it violates everything developers normally understand about pagination.
 
-✅ MagicIndexedDB's Solution
+# MagicIndexedDB's Solution
 To avoid this inconsistency (and resulting bugs), MagicIndexedDB enforces a standardized rule:
 
 Always write .Take(y).Skip(x).
@@ -39,7 +38,7 @@ To align with IndexedDB’s required ordering while preserving the intent of sta
 
 So while .Take().Skip() looks backwards, MagicIndexedDB ensures it behaves exactly like the expected .Skip().Take().
 
-🔒 Why .Skip() Ends the Query Chain
+# Why .Skip() Ends the Query Chain
 Calling .Skip() in MagicIndexedDB returns IMagicQueryFinal, which intentionally ends the fluent chain.
 
 Because at this point, the query can no longer guarantee index-based optimization.
@@ -49,7 +48,7 @@ It would require fallback to full cursor iteration.
 
 If you do need that flexibility, you can opt-in explicitly via .Cursor() instead of .Where(). But know that this disables all indexed optimizations.
 
-🧩 Summary
+# Summary
 IndexedDB has non-standard, reversed pagination behavior.
 
 MagicIndexedDB intentionally uses .Take().Skip() to align with this behavior and provide consistent, performant results.
@@ -58,7 +57,7 @@ Calling .Skip() finalizes the query to avoid accidentally chaining unsupported l
 
 If you need custom chaining or advanced pagination, use .Cursor(), but expect a performance trade-off.
 
-💬 Developer Note
+# Developer Note
 Yes—it feels unnatural.
 Yes—you’re right to be confused at first.
 No—you’re not doing anything wrong.
