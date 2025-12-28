@@ -1,9 +1,4 @@
-Introduction to LINQ to IndexedDB in Blazor
-
-
-This is the introduction to utilizing Magic IndexedDB in Blazor.
-
-1. Getting Started
+# Getting Started
 Before we dive into queries, let's first set up Magic IndexedDB in your Blazor pages.
 
 🔹 Add Magic IndexedDB to `_Imports.razor`
@@ -16,7 +11,7 @@ In any Blazor page or component where you want to use Magic IndexedDB, inject th
 @inject IMagicIndexedDb _MagicDb
 Boom! You're plugged in and ready to go! 🎉
 
-2. Initializing a Query
+## Initializing a Query
 Now that you've injected _MagicDb, you can start querying IndexedDB! There are four ways to initialize a query:
 
 ✅ 1. Default Database Query
@@ -58,7 +53,8 @@ await _MagicDb.Query<Person>();	✅ Safe	When Person has one default database.
 await _MagicDb.Query<Person>(x => x.Databases.Client);	✅ Safe	When Person has multiple valid databases.
 await _MagicDb.Query<Person>(IndexDbContext.Animal);	⚠️ Risky	When Person is not part of the specified database.
 await _MagicDb.QueryOverride<Person>("DbName", "SchemaName");	🚨 Dangerous	Only for advanced niche use cases.
-3. Basic CRUD Operations
+
+## Basic CRUD Operations
 Now that you know how to query, let's look at basic IndexedDB operations.
 
 🔹 Adding Data
@@ -86,8 +82,8 @@ Deletes all data inside the table instantly.
 
 Use with caution! 🔥
 
-Using LINQ to IndexedDB – Query Syntax & Best Practices
-1. Supported Query Operations
+# Using LINQ to IndexedDB – Query Syntax & Best Practices
+## Supported Query Operations
 Magic IndexedDB fully supports LINQ-style queries, enabling powerful data retrieval and filtering while enforcing best practices to ensure optimal IndexedDB performance.
 
 There are two primary query operations in Magic IndexedDB:
@@ -113,7 +109,7 @@ If you call Take(10).Skip(5), it works correctly
 
 🔥 Magic IndexedDB handles this for you—but you must always write Take() before Skip() to avoid unexpected behavior. This is also an enforced behavior by the interfaces to protect you. As the interfaces on the query won't allow you to append any Take or TakeLast after a Skip.
 
-2. Using `.Where()` for Optimized Queries
+## Using `.Where()` for Optimized Queries
 The .Where() method translates LINQ expressions into the most efficient IndexedDB queries possible.
 Multiple .Where() statements can be chained together.
 
@@ -141,7 +137,7 @@ Enforces unique ID consistency across results.
 🚀 Magic IndexedDB’s custom-built interop layer enables real-time yielding.
 However, note that yielding incurs additional serialization costs, making bulk returns faster.
 
-3. Query Execution Model – Understanding Indexed vs. Cursor Queries
+## Query Execution Model – Understanding Indexed vs. Cursor Queries
 Magic IndexedDB automatically categorizes queries into one of three optimized execution types:
 
 ✅ Indexed Queries
@@ -178,7 +174,7 @@ Since Contains() is not natively indexed, a cursor query fires instead.
 To optimize performance, ensure your tables have proper indexes!
 
 
-4. Query Interface Enforcements & Best Practices
+## Query Interface Enforcements & Best Practices
 To prevent you from accidentally breaking IndexedDB optimizations, Magic IndexedDB enforces best practices using interfaces that restrict unsafe query combinations.
 
 Query Flow – How Queries Are Structured
@@ -207,7 +203,7 @@ Once you reach this stage, all further filtering happens in memory.
 🚀 Magic IndexedDB’s system ensures that your queries are optimized for IndexedDB execution wherever possible.
 It prevents you from making mistakes that would force everything into memory unnecessarily.
 
-5. Using `.Cursor()` for Full Cursor-Based Queries
+## Using `.Cursor()` for Full Cursor-Based Queries
 If you explicitly want to use a cursor query, use .Cursor() instead of .Where().
 
 ✅ Cursor Query Example
@@ -230,7 +226,7 @@ Cursor queries unlock more capabilities but sacrifice performance.
 🚨 Only use .Cursor() when you know an indexed query won’t work!
 Otherwise, stick with .Where() for better performance.
 
-6. Supported LINQ Operations
+## Supported LINQ Operations
 Magic IndexedDB supports a rich LINQ feature set, including:
 
 ✅ Comparison Operators
@@ -325,7 +321,7 @@ Using StringComparison.OrdinalIgnoreCase forces a cursor.
 
 Read the LINQ to IndexedDB Fundamentals to understand how your queries are optimized!
 
-3. Supported LINQ Operations
+# Supported LINQ Operations
 Magic IndexedDB supports a rich set of LINQ expressions for querying your data.
 
 ✅ Comparison Operators
@@ -356,7 +352,7 @@ await personQuery.Where(p =>
 IndexedDB does NOT support deeply nested || operations by default.
 Magic IndexedDB flattens and optimizes them for you.
 
-4. Query Operations – Order of Execution
+# Query Operations – Order of Execution
 The following table defines the operations available and how they interact.
 
 🔹 Indexed Query (.Where()) Execution Order
@@ -465,7 +461,7 @@ x is File	🚫 Cursor Required
 *Type of both equals and not equals supported.
 The system automatically detects what can or cannot be converted to a JS type since IndexedDB is JavaScript-based. So type checking is not as strict as C#.
 
-5. Cursor Queries – Unlocking Full IndexedDB Power
+# Cursor Queries – Unlocking Full IndexedDB Power
 A .Cursor() query forces everything into a cursor-based scan, removing restrictions but also removing optimizations.
 
 ✅ Cursor Query Example
@@ -476,7 +472,7 @@ Unlocks .TakeLast(), .Skip(), and .OrderBy().
 
 Can be combined with .Where(), but will convert entire query into a cursor.
 
-6. Query Interface Pathways
+# Query Interface Pathways
 The following flowchart defines the order in which query operations are enforced.
 
 🔹 Query Flowchart
@@ -485,7 +481,7 @@ Start → Where() → OrderBy() → Take() → Skip() → Execution (.ToListAsyn
 🔥 Magic IndexedDB enforces these rules at the interface level!
 You can’t accidentally write non-performant IndexedDB queries.
 
-7. Full Query Examples
+# Full Query Examples
 // Basic WHERE statement with optimized indexing
 await personQuery.Where(x => x.Age > 30).ToListAsync();
 
@@ -507,7 +503,8 @@ await personQuery.Cursor(x => x.Age > 30)
 // FirstOrDefault and LastOrDefault
 await personQuery.OrderBy(x => x.Age).FirstOrDefaultAsync();
 await personQuery.OrderBy(x => x.Age).LastOrDefaultAsync();
-Quick "good to know"
+
+# Quick "good to know"
 Use Contains for both strings and arrays:
 
 int[] myArray = { 38, 39 };
@@ -525,20 +522,3 @@ But it’s important to remember this translation checks if it’s directly set 
 Avoid querying with x.Item.Value on nullable variables when possible.
 
 It can throw the serializer off. For supported appended operations like .Length, .Year, .GetDay, .GetDayOfWeek, .GetDayOfYear, these and a few others are the only times you should use the .Value suffix. This is the only way in C# to allow access to such properties on nullable types (e.g., x.Item.Value.Length).
-
-What You Need To Know
-Before you go off and start using the library. This documentation was for sure the bulkiest, but everything else is much smaller! You've done it, congrats! But there's still really critical information you must be aware of. Before you venture forth, I suggest reading the following in order:
-
-Read the Utility Guide To learn about the additional Syntax and capabilities.
-
-Read about .Cursor() vs .Where() To learn about why .Cursor() vs .Where() exist separately.
-
-How Ordering Works To learn about how and why the ordering is different with LINQ to IndexedDB.
-
-Installation Instructions To learn about how to setup your project.
-
-Migrations Guide To learn about how to setup the migrations for future updates.
-
-Read the LINQ to IndexedDB Fundamentals to master IndexedDB optimizations! 🚀
-
-It's not as much as you'd think, I promise! It's worth knowing and understanding.
