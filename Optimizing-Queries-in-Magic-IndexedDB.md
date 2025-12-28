@@ -1,5 +1,5 @@
-Optimizing Queries in Magic IndexedDB
-1. Understanding Query Partitioning in IndexedDB
+# Query optimizing (indexed queries)
+## Understanding Query Partitioning in IndexedDB
 What is Query Partitioning?
 Partitioning is the process of analyzing your LINQ query and breaking it down into optimized IndexedDB queries.
 
@@ -34,7 +34,7 @@ Each AND (&&) condition inside an OR group is analyzed to determine:
 
 🚨 If each condition connected by the (&&) operations aren't able to be a single indexed query, then the entire grouped operations are sent to the cursor. Every connected piece must be an indexable query or none if it can for that (||) operation.
 
-2. The Three Types of Queries in IndexedDB
+## The Three Types of Queries in IndexedDB
 ✅ Indexed Queries (Best Performance)
 An indexed query happens when all conditions in an AND (&&) group match a single field index.
 
@@ -75,7 +75,7 @@ Cursor queries are still a last resort — indexed and compound-indexed queries 
 
 This system opens the door to future enhancements like hot caching, predictive lookahead, and hybrid IndexedDB/in-memory optimizations. It’s not just a workaround — it’s a foundation.
 
-3. The Optimization Process
+## The Optimization Process
 Step 1: Partitioning the Query
 1. Break apart the query by OR (||) conditions.
 
@@ -101,7 +101,7 @@ Step 5: Fallback to Cursor Query
 
 Please note this is a basic summarized version of the process. Your queries are not only optimized, but utilizing read transaction, async parallel processing, and performs multiple levels of dark magic to never load anything into memory until we 100% know it's what we want.
 
-4. How Query Additions Affect Optimization
+## How Query Additions Affect Optimization
 Understanding Query Additions
 Query additions modify your query structure by introducing sorting, pagination, or limits. While some additions fully utilize IndexedDB’s indexing, others require transformations or force a cursor fallback.
 
@@ -186,7 +186,7 @@ Name.Contains("John") → ❌ Not indexed (Requires full scan)
 💡 Remember:
 Magic IndexedDB pushes IndexedDB to the limit by transforming queries intelligently, ensuring maximum performance while preserving accurate intent. 🚀
 
-5. Best Practices for Writing Optimized Queries
+## Best Practices for Writing Optimized Queries
 ✅ Key Takeaways to Maximize Performance
 ✅ Use indexed fields as much as possible.
 
@@ -196,7 +196,7 @@ Magic IndexedDB pushes IndexedDB to the limit by transforming queries intelligen
 
 🚫 Understand when and what operations causes a cursor fallback
 
-6. Deep Dive: The Magic IndexedDB Optimization Layer
+## Deep Dive: The Magic IndexedDB Optimization Layer
 How Does Optimization Work?
 Magic IndexedDB includes an advanced optimization layer that:
 
@@ -256,7 +256,8 @@ Magic IndexedDB works around these limitations by:
 
 ✅ Applying query compression techniques.
 
-The Cursor Query: How Magic IndexedDB Handles Non-Indexed Queries
+# Non-indexed queries
+## The Cursor Query: How Magic IndexedDB Handles Non-Indexed Queries
 🧐 What is a Cursor?
 A cursor in IndexedDB is similar to how SQL processes row-by-row searches when no index is available. It scans the entire dataset, checking each record to see if it meets your query conditions.
 
@@ -310,7 +311,7 @@ Once the required primary keys have been determined, Magic IndexedDB sends out b
 
 ✅ Keeps memory footprint low by never loading unnecessary data
 
-🛠️ Why the Cursor is Powerful in Magic IndexedDB
+## Why the Cursor is Powerful in Magic IndexedDB
 ✔️ Supports case-insensitive searches (e.g., StringComparison.OrdinalIgnoreCase)
 
 ✔️ Handles unsupported IndexedDB operations (e.g., Contains())
@@ -321,7 +322,7 @@ Once the required primary keys have been determined, Magic IndexedDB sends out b
 
 ✔️ Smart batching prevents IndexedDB from slowing down under heavy OR queries
 
-💡 Cursor Performance: What You Need to Know
+## Cursor Performance: What You Need to Know
 While Magic IndexedDB optimizes cursor queries, they are still slower than indexed queries. Your goal should always be to write queries that take full advantage of indexing whenever possible.
 
 🔹 Best Practices for Faster Queries
@@ -335,7 +336,7 @@ While Magic IndexedDB optimizes cursor queries, they are still slower than index
 
 🚀 Remember: Magic IndexedDB gives you maximum flexibility, but indexed queries are always faster than cursor queries. The more you optimize your query structure, the faster your queries will run.
 
-Cursor Undefined Columns Danger
+## Cursor Undefined Columns Danger
 A major philosophy of this project is to never fail client side. Because failure would be catastrophic for disconnected client-side storage. So, let’s go over an example of a real-world scenario that the cursor can handle—but how it handles it is critical.
 
 Example
@@ -355,7 +356,7 @@ There’s not necessarily a “fix,” but there are best practices.
 
 ⚠️ If you’re not using the migration system yet, make sure all new columns are defined with proper defaults when updating your schema.
 
-💡 Magic IndexedDB is Evolving—Help Make it Even Better!
+## Magic IndexedDB is Evolving—Help Make it Even Better!
 Magic IndexedDB pushes IndexedDB to its absolute limits, but there’s always room for improvement!
 
 🚀 Want to see even more optimizations?
@@ -364,7 +365,7 @@ Magic IndexedDB pushes IndexedDB to its absolute limits, but there’s always ro
 
 🤝 Join the project and help make IndexedDB the powerful database it should be!
 
-Final Thoughts – Ordering Logic
+## Final Thoughts – Ordering Logic
 You’ve nearly learned all the fundamentals of Magic IndexedDB! But there's just one more thing, I promise (fingers crossed)!
 
 Did you know that the ordering isn't applied to the returned results? Sounds crazy, right? But it makes a ton of sense—and it’s important to understand.
